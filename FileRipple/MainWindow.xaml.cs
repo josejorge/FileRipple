@@ -145,7 +145,9 @@ public partial class MainWindow : Window
     /// </summary>
     private void PropMode_Changed(object sender, RoutedEventArgs e)
     {
-        if (BorderCopy is null) return; // guard during XAML initialisation
+        // BorderSoft is the last named element in the options block; if it is null
+        // the XAML parser hasn't finished building the tree yet.
+        if (BorderSoft is null) return;
 
         var sel   = new SolidColorBrush(Color.FromRgb(21,  101, 192)); // #1565C0
         var unsel = new SolidColorBrush(Color.FromRgb(189, 189, 189)); // #BDBDBD
