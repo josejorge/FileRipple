@@ -38,7 +38,7 @@ basic professional courtesy.
 ### Setup
 
 ```bash
-git clone https://github.com/your-username/FileRipple.git
+git clone https://github.com/josejorge/FileRipple.git
 cd FileRipple
 dotnet restore FileRipple/FileRipple.csproj
 dotnet build   FileRipple/FileRipple.csproj

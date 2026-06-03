@@ -12,6 +12,28 @@ and [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.1] — 2026-06-02
+
+### Fixed
+
+- **Startup crash on launch**: `PropMode_Changed` was invoked by the XAML
+  parser while setting `IsChecked="True"` on the default radio button, before
+  all named Border elements (`BorderHard`, `BorderSoft`) had been created.
+  Guard changed to check `BorderSoft` — the last named element in the options
+  block — ensuring the handler exits early during partial tree construction.
+
+- **Content clipping on small screens and high-DPI displays**: The eight-row
+  outer `Grid` stacked six `Auto`-height rows above a `*`-height log row;
+  on smaller windows the `Auto` rows consumed all available space, cutting
+  off the log and status bar.  Replaced with a four-row layout: Menu (`Auto`),
+  Header (`Auto`), `ScrollViewer` (`*`), StatusBar (`Auto`).  All cards and
+  the log now live inside the `ScrollViewer`; the scrollbar appears only when
+  the window is genuinely too short, and the status bar is always pinned.
+  The About dialog gained `SizeToContent="Height"` so it auto-sizes to its
+  content regardless of display scaling.
+
+---
+
 ## [1.0.0] — 2026-06-02
 
 ### Added
@@ -38,5 +60,6 @@ and [Semantic Versioning](https://semver.org/).
 
 ---
 
-[Unreleased]: https://github.com/your-username/FileRipple/compare/v1.0.0...HEAD
-[1.0.0]:      https://github.com/your-username/FileRipple/releases/tag/v1.0.0
+[Unreleased]: https://github.com/josejorge/FileRipple/compare/v1.0.1...HEAD
+[1.0.1]:      https://github.com/josejorge/FileRipple/compare/v1.0.0...v1.0.1
+[1.0.0]:      https://github.com/josejorge/FileRipple/releases/tag/v1.0.0

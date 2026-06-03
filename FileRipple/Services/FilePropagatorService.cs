@@ -320,6 +320,11 @@ public sealed class FilePropagatorService
     // Private helpers
     // ------------------------------------------------------------------
 
+    /// <summary>
+    /// Fires <see cref="LogMessage"/> if any subscriber is attached.
+    /// Callers on the background thread; the UI subscriber marshals to
+    /// the dispatcher itself via <c>Dispatcher.Invoke</c>.
+    /// </summary>
     private void Log(string message, LogLevel level) =>
         LogMessage?.Invoke(message, level);
 

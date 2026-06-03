@@ -83,8 +83,10 @@ public partial class MainWindow : Window
     // Menu handlers
     // ──────────────────────────────────────────────────────────────────
 
+    /// <summary>Closes the application when the user chooses File → Exit.</summary>
     private void MenuExit_Click(object sender, RoutedEventArgs e) => Close();
 
+    /// <summary>Opens the About dialog as a modal child of this window.</summary>
     private void MenuAbout_Click(object sender, RoutedEventArgs e)
     {
         new AboutWindow { Owner = this }.ShowDialog();
