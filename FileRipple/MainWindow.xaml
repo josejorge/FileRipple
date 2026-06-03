@@ -202,14 +202,10 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>  <!-- 0 Menu bar        -->
-            <RowDefinition Height="Auto"/>  <!-- 1 Header banner   -->
-            <RowDefinition Height="Auto"/>  <!-- 2 Folder picker   -->
-            <RowDefinition Height="Auto"/>  <!-- 3 File picker     -->
-            <RowDefinition Height="Auto"/>  <!-- 4 Mode options    -->
-            <RowDefinition Height="Auto"/>  <!-- 5 Actions + progress -->
-            <RowDefinition Height="*"/>     <!-- 6 Activity log    -->
-            <RowDefinition Height="Auto"/>  <!-- 7 Status bar      -->
+            <RowDefinition Height="Auto"/>  <!-- 0 Menu bar     -->
+            <RowDefinition Height="Auto"/>  <!-- 1 Header banner -->
+            <RowDefinition Height="*"/>     <!-- 2 Scrollable content (cards + log) -->
+            <RowDefinition Height="Auto"/>  <!-- 3 Status bar   -->
         </Grid.RowDefinitions>
 
         <!-- ════════════════════════════════════════════════════════
@@ -242,9 +238,18 @@
         </Border>
 
         <!-- ════════════════════════════════════════════════════════
-             2 · TARGET FOLDER
+             2 · SCROLLABLE CONTENT (cards + log)
+             A single ScrollViewer holds everything below the header.
+             The scrollbar only appears when the window is too short
+             to show all content — keeps the status bar always visible.
         ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="2" Style="{StaticResource Card}">
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+
+        <!-- ── TARGET FOLDER ────────────────────────────────── -->
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <TextBlock Text="📁  Target Folder" Style="{StaticResource SectionHead}"/>
                 <TextBlock Style="{StaticResource Hint}">
@@ -271,10 +276,8 @@
             </StackPanel>
         </Border>
 
-        <!-- ════════════════════════════════════════════════════════
-             3 · FILE TO PROPAGATE
-        ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="3" Style="{StaticResource Card}">
+        <!-- ── FILE TO PROPAGATE ────────────────────────────────── -->
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <TextBlock Text="📄  File to Propagate" Style="{StaticResource SectionHead}"/>
                 <TextBlock Style="{StaticResource Hint}">
@@ -301,10 +304,8 @@
             </StackPanel>
         </Border>
 
-        <!-- ════════════════════════════════════════════════════════
-             4 · PROPAGATION MODE
-        ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="4" Style="{StaticResource Card}">
+        <!-- ── PROPAGATION MODE ─────────────────────────────────── -->
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <TextBlock Text="⚙️  Propagation Mode" Style="{StaticResource SectionHead}"/>
                 <Grid>
@@ -385,10 +386,8 @@
             </StackPanel>
         </Border>
 
-        <!-- ════════════════════════════════════════════════════════
-             5 · ACTIONS + PROGRESS
-        ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="5" Style="{StaticResource Card}">
+        <!-- ── ACTIONS + PROGRESS ───────────────────────────────── -->
+        <Border Style="{StaticResource Card}">
             <StackPanel>
                 <Grid Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
@@ -424,46 +423,40 @@
             </StackPanel>
         </Border>
 
-        <!-- ════════════════════════════════════════════════════════
-             6 · ACTIVITY LOG
-        ════════════════════════════════════════════════════════ -->
-        <Border Grid.Row="6" Style="{StaticResource Card}">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <TextBlock Grid.Row="0"
-                           Text="📋  Activity Log"
+        <!-- ── ACTIVITY LOG ─────────────────────────────────────── -->
+        <Border Style="{StaticResource Card}" Margin="12,5,12,12">
+            <StackPanel>
+                <TextBlock Text="📋  Activity Log"
                            Style="{StaticResource SectionHead}"/>
-
-                <RichTextBox Grid.Row="1"
-                             x:Name="RichLog"
+                <!-- Fixed height + own scrollbar: the log is always visible
+                     and its content scrolls independently of the outer pane. -->
+                <RichTextBox x:Name="RichLog"
                              IsReadOnly="True"
                              Background="#1E1E1E"
                              BorderThickness="0"
                              Padding="8,6"
                              FontFamily="Consolas"
                              FontSize="11.5"
+                             Height="230"
                              VerticalScrollBarVisibility="Auto"
-                             HorizontalScrollBarVisibility="Auto"
-                             MinHeight="120">
+                             HorizontalScrollBarVisibility="Auto">
                     <RichTextBox.Resources>
-                        <!-- Remove default paragraph spacing so lines are compact -->
                         <Style TargetType="Paragraph">
                             <Setter Property="Margin" Value="0,0,0,0"/>
                             <Setter Property="LineHeight" Value="18"/>
                         </Style>
                     </RichTextBox.Resources>
                 </RichTextBox>
-            </Grid>
+            </StackPanel>
         </Border>
 
+            </StackPanel>
+        </ScrollViewer>
+
         <!-- ════════════════════════════════════════════════════════
-             7 · STATUS BAR
+             3 · STATUS BAR  (always visible — outside the ScrollViewer)
         ════════════════════════════════════════════════════════ -->
-        <StatusBar Grid.Row="7" Background="#1565C0" Height="26">
+        <StatusBar Grid.Row="3" Background="#1565C0" Height="26">
             <StatusBarItem>
                 <TextBlock x:Name="TxtStatus"
                            Text="Ready"

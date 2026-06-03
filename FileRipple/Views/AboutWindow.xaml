@@ -2,8 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="About FileRipple"
-        Height="420" Width="460"
-        ResizeMode="NoResize"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="CanMinimize"
         WindowStartupLocation="CenterOwner"
         Background="White">
 
