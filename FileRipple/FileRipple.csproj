@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>FileRipple</AssemblyName>
+    <RootNamespace>FileRipple</RootNamespace>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Company>Jose-Jorge HERNANDEZ</Company>
+    <Authors>Jose-Jorge HERNANDEZ</Authors>
+    <Copyright>Copyright © 2026 Jose-Jorge HERNANDEZ</Copyright>
+    <Description>FileRipple — Propagate any file across your entire folder tree instantly.</Description>
+    <Platforms>x64</Platforms>
+    <!-- Enable trimming-friendly single-file publish -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Windows ACL support -->
+    <PackageReference Include="System.Security.AccessControl" Version="6.0.1" />
+  </ItemGroup>
+
+</Project>
