@@ -8,6 +8,9 @@ and [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Internal development notes are no longer part of the public repository.
+
 > Changes staged for the next release.
 
 ---

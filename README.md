@@ -124,7 +124,6 @@ FileRipple/                        (solution root)
 ├── publish/                       Build output (gitignored)
 ├── .gitignore
 ├── CHANGELOG.md
-├── CLAUDE.md                      Notes for AI-assisted development
 ├── CONTRIBUTING.md
 ├── FileRipple.slnx                Solution file
 ├── LICENSE                        MIT
